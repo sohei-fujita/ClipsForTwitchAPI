@@ -1,6 +1,6 @@
 # ClipsForTwitchAPI
 
-GoによるTwitch Clips APIのキャッシュプロキシサーバー（BFF）。
+Node.js/TypeScript（Express）によるTwitch Clips APIのキャッシュプロキシサーバー（BFF）。
 
 iOSアプリ [ClipsForTwitch](https://github.com/sohei-fujita/ClipsForTwitch) とTwitch Helix APIの間に立ち、全ユーザーでキャッシュを共有することでレート制限を根本的に回避する。
 
@@ -54,7 +54,7 @@ Twitch Helix API
 
 ```bash
 # 依存パッケージ取得
-go mod tidy
+npm install
 
 # 環境変数の設定（.env.exampleをコピーして編集）
 cp .env.example .env
@@ -73,8 +73,9 @@ PORT=8080
 ## 実行
 
 ```bash
-go run .        # 開発時
-go build .      # バイナリ生成
+npm run dev      # 開発時（ホットリロード）
+npm run build    # TypeScriptビルド
+npm start        # ビルド済みJSを実行
 ```
 
 ---
@@ -82,8 +83,8 @@ go build .      # バイナリ生成
 ## テスト
 
 ```bash
-go test ./...                  # 全テスト
-go test ./... -run TestXxx     # 特定テスト
+npm test                                    # 全テスト
+npm test -- --test-name-pattern="Xxx"       # 特定テスト
 ```
 
 ---
@@ -96,9 +97,9 @@ go test ./... -run TestXxx     # 特定テスト
 - App Access TokenをサーバーでTwitch代理取得
 - Macローカル起動 + シミュレータ/実機からlocalhost接続で動作確認
 
-**やらないこと（将来）**
+**やらないこと（v1では対象外・v2で対応予定）**
 - 他エンドポイント（`/search/channels`、`/users`）の移設
-- 本番デプロイ（Fly.io / Cloud Run 等）
+- 本番デプロイ（Railway予定。詳細は [docs/requirements.md](docs/requirements.md) のv2参照）
 - 永続キャッシュ（Redis）
 - アプリ→サーバー間の認証
 
@@ -106,7 +107,7 @@ go test ./... -run TestXxx     # 特定テスト
 
 ## 実装ステップ
 
-1. **Step1** — `net/http`で最小サーバー起動、固定文字列を返す（疎通確認）
+1. **Step1** — Expressで最小サーバー起動、固定文字列を返す（疎通確認）
 2. **Step2** — 素通しプロキシ：App Tokenを取得してTwitchを叩き結果をそのまま返す
 3. **Step3** — TTL 30分の共有インメモリキャッシュを追加（本命）
 4. **Step4** — iOSアプリの向き先を切り替えて動作確認

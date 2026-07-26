@@ -1,0 +1,35 @@
+{
+  "name": "clipsfortwitchapi",
+  "version": "1.0.0",
+  "description": "Node.js/TypeScript（Express）によるTwitch Clips APIのキャッシュプロキシサーバー（BFF）。",
+  "main": "dist/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sohei-fujita/ClipsForTwitchAPI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/sohei-fujita/ClipsForTwitchAPI/issues"
+  },
+  "homepage": "https://github.com/sohei-fujita/ClipsForTwitchAPI#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
+  }
+}
