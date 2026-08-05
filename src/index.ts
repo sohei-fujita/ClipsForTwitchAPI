@@ -1,8 +1,9 @@
 import express from "express";
 import clipsRouter from "./routes/clips.ts";
+import { config } from "./config.ts";
 
 const app = express();
-const port = process.env.PORT ?? 8080;
+const port = config.port;
 
 // /clipsのルーティング定義をrouterごと登録する
 // ルーティングの中身（URL対応表・処理）はroutes/clips.tsに集約している
