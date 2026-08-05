@@ -24,7 +24,7 @@ iOSアプリ [ClipsForTwitch](https://github.com/sohei-fujita/ClipsForTwitch) �
 iOSアプリ
   │  GET /clips?broadcaster_id=123&first=100
   ▼
-Goサーバー（BFF / キャッシュプロキシ）  ← 本リポジトリ
+Node.jsサーバー（BFF / キャッシュプロキシ）  ← 本リポジトリ
   │   ├─ 共有キャッシュを確認（キー: broadcaster_id, TTL 30分）
   │   │     ├ HIT  → キャッシュ内容を即返す
   │   │     └ MISS → Twitch Helix APIを叩く
