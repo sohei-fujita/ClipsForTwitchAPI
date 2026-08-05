@@ -20,7 +20,7 @@ type Clip = {
   duration: number;
 };
 
-type ClipsResponse = {
+export type ClipsResponse = {
   data: Clip[];
   pagination: { cursor?: string };
 };
