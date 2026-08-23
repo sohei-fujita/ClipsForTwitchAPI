@@ -25,7 +25,7 @@ iOSアプリ
   │  GET /clips?broadcaster_id=123&first=100
   ▼
 Node.jsサーバー（BFF / キャッシュプロキシ）  ← 本リポジトリ
-  │   ├─ 共有キャッシュを確認（キー: broadcaster_id, TTL 30分）
+  │   ├─ 共有キャッシュを確認（キー: broadcaster_id + started_at, TTL 30分）
   │   │     ├ HIT  → キャッシュ内容を即返す
   │   │     └ MISS → Twitch Helix APIを叩く
   │   └─ クライアントへ返す
